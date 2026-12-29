@@ -1,0 +1,870 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\textwidth}{6.3in}
+\setlength{\oddsidemargin}{.1in}
+\setlength{\textheight}{9.2in}
+\setlength{\topmargin}{-.73in}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tf}{\mathop{\rm tf}}
+\newcommand{\cl}{\mathop{\rm Cl}}
+\newcommand{\ct}[1]{#1^{+}}
+\newcommand{\cf}[1]{#1^{-}}
+\newcommand{\tp}{\mathsf{t}}
+\newcommand{\fp}{\mathsf{f}}
+\newcommand{\up}{\mathsf{u}}
+\newcommand{\ax}{\bar x}
+\newcommand{\ay}{\bar y}
+\hypersetup{pdfauthor={Yuanhongde Wang},pdftitle={When propagation cannot be represented by flat rules}}
+\title{When propagation cannot be represented\\by flat rules}
+\author{Yuanhongde Wang}
+\date{Research manuscript}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Can first-order propagation rules also represent the joint effect of
+implicational sentences and inductive definitions? For a uniform finite rule set on the original
+signed vocabulary, with the least-model equality of Wittocx,
+Denecker and Bruynooghe, the answer is no even on finite inputs. A single positive recursion and one
+implication suffice. The test is not how long propagation takes:
+the unchanged seeds of a finite flat representation must be
+first-order definable. For every proposed list without built-ins, all sufficiently large endpoints
+of at least one parity fail on a fixed family of intervals.
+Even if the rules may depend on the domain size $N$, the optimal
+quantifier rank without built-ins for this example is $\log_2 N+O(1)$.
+For uniform rules, a separate reduction from bit parity shows that
+even fixed numerical predicates do not help.
+On arbitrary unordered domains, with unions at limit stages,
+compactness excludes even projection
+with unrestricted hidden arity. On finite unordered domains with three-valued inputs the minimum hidden arity bound for this example is two when
+updates are monotone in all signs. More
+generally, for each $k\ge2$ we construct a mixed system needing
+exactly arity $k$ in auxiliary storage, varying the visible vocabulary.
+This does not exclude a finite-domain compiler with a separate
+arity bound for each system. The upper bounds recompute
+a definition without using information already in its output.
+The lower bounds exploit precisely this distinction between the
+initial data and the work space.
+\end{abstract}
+
+\section{Which representation?}
+
+Wittocx, Denecker and Bruynooghe \cite[\S6.2.2, public manuscript
+A:32, first paragraph]{WDB} ask whether the limit propagator for a
+set $V$ that may contain both implicational normal form (INF)
+sentences and definitions can be represented by a positive or monotone
+rule set. The question follows Definition~6.5; it is not Proposition~4.7,
+which concerns INF sentences alone.
+They suggest a possible positive answer on finite structures
+and a negative one in general. The question has no number. Their
+conference predecessor \cite{KR} deals with first-order theories;
+the question occurs also in the extended preprint
+\cite[p.~28]{pre}. We use the public journal manuscript for
+internal page references, not the pagination of the final typeset issue.
+
+Here is the representation in \cite[\S4.2, A:16--17, Proposition~4.7]{WDB}.
+A partial relation $R$ is coded by the two ordinary relations
+$\ct R,\cf R$ of certainly true and certainly false tuples, respectively.
+Write $\tf(I)$ for this coding and $\tf(\Sigma)$ for the resulting
+signature. Unknown means neither sign, inconsistent means both.
+Precision becomes componentwise inclusion $\subseteq$.
+Write $C_V(I)$ for the signed output of joint propagation from $I$.
+The question under this convention is whether, for every finite $V$,
+there is a fixed finite set $D$ of first-order rules such that
+\begin{equation}\label{target}
+ C_V(I)=\min_{\subseteq}\{M:M\models D,\ \tf(I)\subseteq M\}
+ \qquad\text{for every input }I.
+\end{equation}
+Here a minimum must exist: a missing least model counts as failure.
+The quantifiers are
+$\forall V\,\exists D\,\forall I$, with $V,D$ finite. This reads
+the unnumbered question in light of the construction on A:16
+and its equality on A:17. The preprint explicitly defines a rule
+set to be finite \cite[\S4.2, p.~14]{pre}. The question itself does
+not restate finiteness or a policy on auxiliaries. Finiteness here concerns the uniform rule description. We do not
+exclude infinite schemes on finite inputs. The domain and
+interpretation of any built-ins are kept fixed.
+Except in the numerical-predicate variant we use unordered nonempty
+relational structures with equality and no extra built-ins.
+A rule is a universally closed material implication with an atomic
+head and first-order body. Positive bodies induce monotone updates.
+In the source syntax the free variables of the body are among the
+head variables; all our positive rules obey this restriction.
+A least model, not just a minimal model, is required. The representation
+is uniform in the input, not a separate grounding for each domain.
+
+Equation~\eqref{target} has no projection. Since the informal question
+does not specify the treatment of auxiliary relations anew, we also
+consider a relaxation. Start fresh relations empty on the same domain
+and retain only the original signs in the least model. We call these
+fresh relations \emph{hidden}. For finite arity bounds we allow any
+fixed finite number of them of the indicated maximum arity. The
+inflationary parallel update must be monotone in the whole evolving
+structure, including the visible signs. There is no additional order,
+copy of the input, tuple domain, or external decoding operation.
+This includes positive rules; the model of their closure is least
+by induction on rounds. More generally, the fixed points of the
+inflationary update are exactly the material models. For a monotone
+update on a finite domain its iteration stays below every model above
+the seed and stabilizes at the least such model. We distinguish a
+read-only input convention
+in Section~\ref{related}.
+
+\begin{theorem}\label{main}
+There is a fixed $V$ with a single definition positive in its defined
+predicate and a single INF sentence for which:
+\begin{enumerate}
+\item On finite structures, \eqref{target} fails even for arbitrary
+finite first-order theories on $\tf(\Sigma)$.
+\item On arbitrary structures, even projecting a least model with
+hidden relations cannot work. This holds even for an infinite set
+of first-order sentences.
+\item On finite three-valued inputs, the least possible maximum hidden arity
+for monotone rules is two.
+\end{enumerate}
+For the lower bounds it suffices to use three-valued inputs with
+only the positive sign of one open predicate populated.
+\end{theorem}
+
+There are two finite proofs of part 1. The first is self-contained;
+the second permits arbitrary fixed numerical relations and uses
+a circuit lower bound. The arbitrary-domain statement uses the same induction clauses with
+unions at limit stages. Definition~6.2 of \cite{WDB} starts with finite
+three-valued structures; the general case is the extension contemplated
+in the question. The finite counterexample does not rely on this
+extension. Parts 2 and 3 about projection and the hierarchy in
+Section~\ref{arity} go beyond the literal equality in Proposition~4.7.
+We do not infer from part 3 that some finite-domain $V$ defeats every
+arity of hidden positive rules.
+
+\section{A single unfounded set}
+
+Take a binary $E$, unary $P,Q$, and use
+\begin{equation}\label{V}
+ \Delta:\quad P(x)\leftarrow
+       \forall y\,(\neg E(x,y)\lor P(y)),\qquad
+ \eta:\quad \forall x\,(\neg P(x)\Rightarrow Q(x)).
+\end{equation}
+Definition heads are implicitly universally quantified.
+We recall just the relevant clauses of \cite[Definitions 4.1--4.2,
+6.2 and 6.5]{WDB}. To evaluate $\Delta$, keep its open predicates
+and \emph{reset} the defined predicate to unknown. In a well-founded
+induction one may mark unknown atoms true when a body is true,
+or mark a set of unknown atoms false if all their bodies are false
+after that simultaneous assignment. Take precision suprema at
+limits. The propagator joins the resulting well-founded information
+into the input. In contrast, $\eta$ simply adds $\ct Q(x)$ whenever
+$\cf P(x)$ holds. There is no backward rule and no automatic addition
+of implications from the completion. As in Definition~4.2, having
+the triggering sign suffices even if both signs are present. For
+our upper bounds we start three-valued and recompute on the open
+symbols occurring in the definition. These never change. Thus even
+if a join produces conflicting signs on $P$ or $Q$, the former is
+reset and the latter does not occur in the definition. We make no
+use of the aggregate convention of Appendix A. For clarity, if a
+join has already created a conflict, we restrict the recomputation
+to the vocabulary of the definition, discarding old defined values
+before evaluating its body. No conflict occurs in the separating seeds
+or their joint limits.
+
+For a relation $A$ let
+\[
+ H_A(S)=\{x:\exists y\,(A(x,y)\land y\in S)\},\qquad
+ L_A=\bigcup\{S:S\subseteq H_A(S)\}.
+\]
+The union is itself postfixed, and $H_A(L_A)$ is then postfixed,
+so $L_A=H_A(L_A)$. Use the seed $I_A$ with $\ct E=A$ and
+\emph{all five other signs empty}. In particular, an absent pair
+is unknown, not false.
+
+\begin{lemma}\label{seed}
+On $I_A$ exactly $\cf P=L_A$ and $\ct Q=L_A$ are added.
+\end{lemma}
+\begin{proof}
+With $\cf E$ empty a body can be true only if every $P(y)$ is
+true. No first true atom is possible, since the domain is nonempty.
+With candidate false set $S$, the body is false at $x$ exactly
+when $x\in H_A(S)$. Thus $L_A$ can be made false in one update. For example, on a
+single directed cycle the whole cycle qualifies even though no
+first singleton would qualify on a cycle of length at least two.
+Any further false update would give a larger postfixed set: old
+witnesses persist and new ones exist by the update condition.
+This is impossible. Equivalently every induction remains inside
+$L_A$ on the false side, also at limits, and a terminal one cannot
+miss part of $L_A$, since the missing part can be added together.
+Every occurrence of an atom at a limit stage already has a
+witness at an earlier stage, so the argument does not require
+continuity of a universal quantifier. The INF step copies the
+result to $\ct Q$. Neither operation changes
+$E$, and $Q$ does not occur in the body of $\Delta$. This is already
+a common fixed point and all additions are forced.
+\end{proof}
+
+In particular $x\in L_A$ if an infinite chain starts at $x$.
+In a finite domain membership is equivalent to reaching a cycle,
+since one can keep taking successors in a postfixed set until
+a point repeats. A finite chain ending without a successor
+contributes no member if those are its only edges.
+
+\section{Testing unchanged inputs}
+
+If a seed $S$ is itself a model of $D$, it is the least model above
+$S$. Conversely an unchanged seed in \eqref{target} must be a model.
+Therefore the unchanged seeds of a finite theory must pass a single
+first-order test, the conjunction of its sentences. This observation
+does not assume monotonicity.
+
+For $n\ge0$ set $D_n=\{0,\ldots,n\}$ and put
+\[
+ A_n(i,j)\quad\Longleftrightarrow\quad j=i+2
+                       \ \lor\ (i=n\land j=0).
+\]
+For even $n$ the even positions form a cycle. For odd $n$, taking
+successors increases the position until the only possible reset,
+from $n$ to zero, after which only even positions are visited and
+the chain terminates. Thus $I_{A_n}$ is unchanged exactly for odd
+$n$. The parameter $n$ is the last position, not the cardinality.
+
+\begin{lemma}\label{distance}
+No fixed first-order sentence on the signed signature separates
+the odd and even endpoints of this family. More precisely, any sentence of quantifier rank
+$q$ has the same truth value whenever $n,m\ge 3\cdot 2^q$.
+\end{lemma}
+\begin{proof}
+Match the endpoints permanently. With $r$ choices remaining,
+for each pair of matched positions require equal signed displacement
+or displacements of the same sign and both of magnitude at least
+$3\cdot 2^r$. This holds initially. Let the current threshold be
+$2d$. If the new point is at distance $<d$ from a matched point,
+copy its offset from the mate. The endpoints keep this choice in
+range. For a second old point, either the old displacement is
+preserved exactly or its magnitude on both sides is at least $2d$,
+so after translation it is still at least $d$ with the same sign.
+Otherwise the point lies in a gap at distance at least $d$ from
+each boundary. The corresponding gap has length at least $2d$;
+choose the point $d$ from its left boundary. All old comparisons
+then meet the new threshold. Either structure can be chosen first.
+At threshold three equality, a forward step of two and the endpoint
+reset are preserved. So are all empty signs. Induction on formulas
+now gives the result: use the two directions of extension for an
+existential and preserve Boolean operations.
+\end{proof}
+
+\begin{proposition}\label{tail}
+Let $\theta$ conjoin the universally closed rules (use a tautology
+for the empty list), and put $w=3\cdot2^{\operatorname{qr}(\theta)}$.
+On $I_{A_n}$, either every even $n\ge w$ fails or every odd
+$n\ge w$ fails. In particular, at least one of $2w,2w+1$ fails.
+\end{proposition}
+\begin{proof}
+Test just $I_{A_w}$ against $\theta$. By Lemma~\ref{distance} the
+answer is the same for all $n\ge w$. If yes, each even seed in this
+range is already the least model above itself but lacks $\cf P(0)$.
+If no, each odd seed in this range is its own required output but
+is not a model. In fact, for any odd endpoint, correctness is
+equivalent to the seed being a model: if it is, the seed itself
+supplies the required minimum.
+\end{proof}
+This proves part 1, also for a conjunction of arbitrary sentences.
+It locates failures without computing a putative closure. With
+projection the test breaks down: the visible seed may be unchanged
+even when the full seed does not satisfy the rules because some
+hidden facts still have to be added.
+
+\subsection*{A second proof with arbitrary numerical predicates}
+
+\begin{proposition}\label{advice}
+Part 1 still holds if, for each domain size, the compiler is
+given any fixed read-only numerical relations independent of the
+input. In fact, there is no representation on the original
+writable signs whose model test on that size is computable by a
+nonuniform polynomial-size, constant-depth Boolean circuit
+with unbounded fan-in AND and OR, and NOT gates.
+\end{proposition}
+\begin{proof}
+Fix a length $\ell\ge1$ and take $\ell$ independent bits
+$b_0,\ldots,b_{\ell-1}$. The domain is now the \emph{same} for all
+strings of that length. Its points are $(i,a)$ for $0\le i\le \ell$
+and $a\in\{0,1\}$. Put in the following positive edges:
+\[
+ (i,a)\longrightarrow(i+1,a\mathbin{\oplus} b_i)
+       \quad (i<\ell),\qquad (\ell,1)\longrightarrow(0,0).
+\]
+Use no other signs. Each input atom of the putative circuit is a
+constant, a bit, or its negation. Only the last edge can close a
+cycle. From $(0,0)$ the unique forward path ends on track one
+exactly for odd parity. Hence a cycle exists precisely in this
+case. By Lemma~\ref{seed}, exactly the even strings give models
+of the representation: for them the seed itself is the required
+output, whereas for an odd string such a model would be smaller
+than the required least one.
+
+Substitute the indicated literals into the model test and negate
+its result. Domain size is $2(\ell+1)$, so the resulting family
+computes parity in polynomial size and bounded depth, contradicting
+Furst, Saxe and Sipser \cite[Theorem~3.3]{FSS}. A fixed finite
+first-order theory gives precisely such a model test: for each
+subformula make a gate per assignment to its free variables,
+expanding quantifiers into OR or AND over the domain. The number
+of variables and nesting depth are fixed; all numerical atoms are
+constants at their assigned arguments.
+\end{proof}
+
+The interval argument compares \emph{different} lengths and
+bounds quantifier rank directly. It could fail for a built-in
+encoding the parity of the domain size. The second construction
+varies edges at a fixed size and never invokes interval transfer.
+It restricts the cost of testing a model, not the cost or depth
+of computing a least model. Neither argument treats projection
+as a first-order operation.
+
+\subsection*{What if the rules depend on the size?}
+
+This is a separate quantitative question. Drop numerical predicates
+and allow a different finite theory for each cardinality $N$. Charge
+the quantifier rank of its conjunction, including universal closures,
+not the number of rules, variables or quantifiers. Let $q_N$ be the
+minimum rank of a same-signature representation of~\eqref{V}
+on all three-valued inputs of size $N$.
+
+\begin{proposition}\label{size}
+For $N\ge1$,
+\[
+       N-1\le6\cdot 2^{q_N},\qquad
+       q_N\le \lceil\log_2 N\rceil+2.
+\]
+The lower bound needs only the seeds $I_A$ and holds for arbitrary
+first-order theories of finite length. The upper bound uses three
+positive rules.
+\end{proposition}
+\begin{proof}
+Put $n=N-1$ and $w=3\cdot2^q$ for a proposed rank $q$.
+Keep all forward steps of two but replace the reset by $n\to c$.
+If $n-c$ is even, $c$ is on a cycle. Otherwise every walk stops:
+after at most one reset the parity of the positions excludes $n$.
+If $n\ge2w+1$, compare the targets $w$ and $w+1$ on the same
+domain. Match them permanently in addition to the two endpoints.
+The initial distances from each target to both endpoints are at
+least $w$, so Lemma~\ref{distance}'s extension argument applies
+unchanged. The extra match preserves the new reset at the atomic
+stage. The seeds agree on the theory, though exactly one is unchanged.
+Thus $n\le2w$. It is important that no assumption of a common
+description at two different sizes was needed.
+
+For the converse write $d=\lceil\log_2 N\rceil$. Use the following
+\emph{formula abbreviations}, not additional relation symbols:
+\begin{align*}
+ A_0(x,y)&=\ct E(x,y), & B_0(x,y)&=\cf E(x,y),\\
+ A_{i+1}(x,y)&=\exists z\,(A_i(x,z)\land A_i(z,y)),&
+ B_{i+1}(x,y)&=\forall z\,(B_i(x,z)\lor B_i(z,y)).
+\end{align*}
+Bound variables are renamed on expansion. The first formula witnesses
+a walk of length $2^i$ in $\ct E$; the second excludes any such walk
+using only pairs outside $\cf E$. Both assertions follow by splitting
+at the midpoint. Use
+\[
+ \cf P(x)\gets\exists y\,A_d(x,y),\qquad
+ \ct P(x)\gets\forall y\,B_d(x,y),\qquad
+ \ct Q(x)\gets\cf P(x).
+\]
+A walk of length at least $N$ repeats a vertex, and a reachable
+cycle permits walks of every length from the start. Hence the
+first guard defines $L_{\ct E}$. For the second, the $j$th truth
+approximation starting at the empty set consists exactly of points
+with no length-$j$ walk outside $\cf E$: the set is empty
+at stage zero (every point has a zero-length walk), and the
+inductive step removes the first edge. This increasing iteration
+stabilizes by stage $N$, hence by $2^d$. As proved below for the
+binary compiler, these two computations give the disjoint signs
+of the reset definition on three-valued open data. The first two
+rules read neither initial sign of $P$, while the third reads the
+joined false sign. Closing them therefore gives the desired least
+model. Expanding the abbreviations costs depth $d$; one endpoint
+quantifier and the universal closure cost two more.
+\end{proof}
+
+The logarithmic scale and midpoint construction are familiar from
+path queries; see the discussion of rank versus quantifier count
+in~\cite{FLVW}. Two Lean developments clarify which graph ingredients are known.
+The Ehrenfeucht--Fra\"iss\'e construction in~\cite{EF} uses exactly
+the underlying undirected graph of $A_n$: join positions two apart
+and connect the extremes. For $n+1\ge4$ it is a path for odd $n$
+and contains a cycle for even $n$. The parity gadget and the
+interval game are not claimed as new. Our orientation matters:
+replacing each undirected edge by both directions would always
+create a directed two-cycle on these inputs. The reduction here
+goes from the reset and the least-model equality to a test on the
+seed. This is not an implication about arbitrary undirected graphs.
+
+For a fixed cardinality, the Hanf argument in~\cite{CS} compares
+an undirected path with a path and a disjoint cycle and gives
+$N\le 2\cdot 3^q$ for a rank-$q$ acyclicity test.
+Here we instead keep the endpoints fixed, move only the target
+of a directed edge, and budget distances from that target. This
+gives base two and matches the positive expansion above up to
+additive rank. Neither graph nondefinability statement by itself
+identifies the unchanged inputs of a propagation system.
+
+\section{Projection: compactness and arity two}
+
+\paragraph{Arbitrary structures.}
+Here there are no numerical predicates. Suppose a theory in a
+larger relational signature has the required least models
+and projections. Introduce a fresh binary relation $A$ for the seed
+and constants $c_0,c_1,\ldots$. Consider the theory together with
+\[
+ \forall x\,y\,(A(x,y)\to\ct E(x,y)),\quad
+ \neg\cf P(c_0),\quad A(c_i,c_{i+1})\quad(i\ge0).
+\]
+Every finite fragment has a model: take a long enough finite simple
+chain as $A$, interpret the needed constants along it, and use the
+postulated least expansion above $I_A$. By Lemma~\ref{seed} no
+$\cf P$ is produced. Compactness gives a model of all the sentences.
+Its $A$ now has a postfixed set containing $c_0$, namely the range
+of the constants, distinct or not. The model is above $I_A$ in the
+visible signs, and above the empty hidden seed. The least model on
+this very domain must therefore be contained in it. But the least
+model has $\cf P(c_0)$ by correctness. This proves part 2. Separating
+$A$ from $\ct E$ is important: an arbitrary model above a seed can
+contain additional facts.
+
+\paragraph{Why unary storage is insufficient on finite domains.}
+Suppose there are $u$ unary and $v$ nullary hidden symbols.
+On $D_{2m}$ first keep only the cycle on the even positions,
+leaving the odd positions isolated. This is a subrelation of
+$A_{2m}$. The initial structure has at most two orbits on elements,
+by rotation of the cycle and arbitrary permutation of the isolates.
+All parallel stages respect these symmetries. Neither binary sign
+can change, since the final output on $E$ is the seed and stages
+are increasing. Hence at most $b=2(4+u)+v$ strict rounds are
+possible: each adds at least one orbit in a unary sign or one
+nullary fact. In particular $\cf P(0)$ holds by round $b$.
+
+Restore the omitted edges. Monotonicity in the seed signs implies
+by stagewise inclusion that $\cf P(0)$ holds by the same round
+on $I_{A_{2m}}$. On odd endpoints no $\cf P$ ever holds.
+But the existence of a $\cf P$ fact by round $b$ is first-order:
+replace each updated predicate by the disjunction of its old value
+and the bodies that add it, renaming bound variables, for $b$
+rounds, starting hidden symbols at false. This contradicts
+Lemma~\ref{distance}. The two-orbit bound was used only on the
+smaller input; the full structure need not have few orbits.
+
+\paragraph{A binary compiler.}
+We give the upper bound on all finite three-valued inputs, not
+only the seeds in the separation. For disjoint $\ct E,\cf E$,
+the true and false sets in the recomputed definition are
+\[
+ T_*=\mu T.\{x:\forall y\,(\cf E(x,y)\lor T(y))\},
+ \qquad F_*=L_{\ct E},
+\]
+where $\mu$ means least fixed point. Indeed $T_*$ is disjoint from
+$F_*$ by induction on truth stages: a point of $F_*$ has a
+$\ct E$ successor still in $F_*$, and this edge cannot be in
+$\cf E$. Make $F_*$ false at once, then derive the successive
+truth stages. The body tests for falsity depend only on $\ct E$
+and the false set. At each truth stage all new atoms are still
+available by disjointness; a fixed point leaves no further true
+batch. Thus no other false assignments are possible
+by the postfixed-set argument, and the truth iteration is terminal.
+This calculation uses the three-valued truth tables, not a test
+over all completions.
+
+Use new $T$ and $R$, initially empty. In the following display
+the arrows denote flat material rules, with universal closure:
+\[
+\begin{aligned}
+ T(x)&\gets\forall y\,(\cf E(x,y)\lor T(y)),\\
+ R(x,y)&\gets\ct E(x,y),&
+ R(x,y)&\gets\exists z\,(R(x,z)\land\ct E(z,y)),\\
+ \ct P(x)&\gets T(x),&
+ \cf P(x)&\gets\exists z\,(R(x,z)\land R(z,z)),\\
+ \ct Q(x)&\gets\cf P(x).
+\end{aligned}
+\]
+Here $R$ is nonempty-path reachability, by induction on path
+length; thus it detects exactly $F_*$ on finite domains. The
+visible outputs union in the initial signs; the last rule uses
+even initially supplied $\cf P$. In contrast neither sign of $P$
+is used in the computation of $T$ or $R$. A conflict on output
+does not feed back into the definition. This proves part 3.
+For $N$ elements the displayed compiler has at most $N^2+4N$
+strict rounds (one binary and four unary heads), with deterministic
+$O(N^3)$ time per round by direct scanning and $O(N^2)$ space on a
+word RAM with $O(\log(N+2))$-bit indices. This crude data bound
+does not rely on an order predicate in the rules.
+We use the source's well-founded induction on three-valued open
+data, not a convention for arbitrarily inconsistent open inputs.
+
+\section{An exact hierarchy of auxiliary arities}\label{arity}
+
+Here is an additional question: can one absolute arity bound
+suffice if hidden relations are allowed? In this section the
+signature is allowed to depend on $k$; arity refers only to
+\emph{fresh} relations. The visible high-arity symbols are still
+available to the proposed compiler as rule heads.
+
+\begin{theorem}\label{tower}
+For every integer $k\ge2$ there is a definition positive in its
+defined predicate and an INF sentence for which the minimum
+maximum hidden arity of a finite monotone representation on finite
+three-valued inputs is exactly $k$. The upper bound uses positive
+rules. The definition is total on two-valued open data.
+\end{theorem}
+\begin{proof}
+Use $k$-ary $B,P$, $2k$-ary $E$, and unary $Q$. Write $x^k$
+for the constant tuple. Take the definition and implication
+\[
+\begin{aligned}
+ P(\ax)&\leftarrow B(\ax)\lor\neg B(\ax)
+     \lor \exists\ay\,(E(\ax,\ay)\land P(\ay)),\\
+ &\forall x\, (P(x^k)\Rightarrow Q(x)).
+\end{aligned}
+\]
+The first two disjuncts together are true for a decided $B$-tuple
+and unknown otherwise. They are never false; no unfounded update
+is possible. In particular this formula must not be simplified
+by classical excluded middle before three-valued evaluation.
+On two-valued open data all $P$ are true. On partial data,
+use one clean $k$-ary relation $S$ and the positive rules
+\[
+\begin{aligned}
+ S(\ax)&\gets \ct B(\ax)\lor\cf B(\ax)
+             \lor\exists\ay\,(\ct E(\ax,\ay)\land S(\ay)),\\
+ \ct P(\ax)&\gets S(\ax),\qquad
+ \ct Q(x)\gets \ct P(x^k).
+\end{aligned}
+\]
+The first rule computes exactly the truth stages from scratch; the
+other rules join and propagate. This proves sufficiency.
+
+\paragraph{The finite structures.}
+Use colors $0,\ldots,n$, with first and last colors distinguished
+and the step $i\mapsto i+2$ when in range. They are not elements
+of a separate sort in the input. For a fixed integer $s\ge k$,
+color the unordered $k$-element subsets of a large finite domain
+so that the following extension property holds:
+for any set $U$ of fewer than $s$ old elements and any assignment
+of colors to its $(k-1)$-element subsets, a new element outside $U$
+realizes those colors when appended to the respective subsets.
+
+Such colorings exist. On $N\ge s$ points choose all colors
+independently uniformly. For fixed $U$ of size $t$ and a fixed
+assignment, the $N-t$ potential witnesses use disjoint collections
+of color variables. The probability of failure is
+$(1-(n+1)^{-\binom{t}{k-1}})^{N-t}$. Sum this over at most
+$\binom Nt(n+1)^{\binom{t}{k-1}}$ choices for each $0\le t<s$.
+For fixed $s,n$ the sum tends to zero. Randomness here proves
+existence only; no compiler uses random bits. In particular each color
+occurs, by taking $t=k-1$.
+
+A tuple with $k$ distinct entries is called a carrier and has the
+color of its underlying set. Populate just the following signs:
+\begin{itemize}
+\item $\ct B$ on carriers of color $n$;
+\item $\ct E$ from every constant tuple to every carrier of color
+zero, and from a carrier of color $i$ to every carrier of color $i+2$;
+\item $\ct P$ on \emph{every nonconstant tuple}.
+\end{itemize}
+Leave everything else unknown. Since the induction ignores the
+initial $\ct P$, a constant tuple is derived precisely when the
+color sequence starting at zero can reach $n$, that is, when
+$n$ is even. Thus $\ct Q$ is full for even $n$ and empty for odd
+$n$. The preloaded facts are consistent even with a total model:
+complete $B,E$ arbitrarily and take $P,Q$ full. No visible facts
+except diagonal $\ct P$ and unary $\ct Q$ can be added, since
+all other visible changes would persist to an incorrect output.
+
+\paragraph{Why low arities cannot help.}
+Suppose all hidden arities are below $k$. For each symbol, one
+parallel update is first-order in the current relations, including
+the option to retain the old fact. For a diagonal update substitute
+$x^k$ into its formula. Let $q$ bound the quantifier ranks of
+these formulas, and set $s=k+q+1$ and $h=\binom sk$.
+Take an even and an odd endpoint both at least $3\cdot 2^h$,
+with extension colorings as above.
+
+We prove that at every round the hidden relations have membership
+depending only on the equality pattern of their arguments, with
+the same table in the two structures. Likewise the two changeable
+visible parts are each uniform and agree across the structures.
+This is true initially. Suppose it holds at a round. Compare two
+candidate argument lists of the same equality pattern, either
+across structures or within one. We need only lists with fewer
+than $k$ distinct elements, hence no carrier color is exposed
+initially. During $q$ further element choices match equalities
+and maintain the distance invariant of Lemma~\ref{distance} on
+the colors of all exposed $k$-subsets, with endpoints matched.
+
+More explicitly, for a repeated element use its mate. On choosing
+a new element, process the newly exposed $k$-subsets in any order.
+For each, take its color as one choice in the interval argument,
+obtaining a mate color on the other side. In total there are
+at most $h$ such choices; equal colors necessarily receive equal
+mates. The extension property simultaneously realizes the prescribed
+mate colors by a single fresh element. This is possible in either
+direction. At every point the exposed atomic diagrams agree:
+the color invariant preserves step two and both endpoints;
+initial $\ct P$ is an equality test, and the other changing facts
+agree by the induction hypothesis. The same induction on formulas
+as before shows that the update formulas agree. This proves the
+round invariant, including for nullaries. At stabilization it
+contradicts the two required values of $\ct Q$.
+\end{proof}
+
+It is essential here that the visible relations cannot be used as
+unrestricted scratch space on these seeds.
+Without the preload, the visible $\ct P$ itself could implement the
+$k$-ary iteration on these examples. Conversely preloading an
+auxiliary relation would change the representation convention.
+
+\section{Comparison and limits}\label{related}
+
+The INF construction of \cite[Definition~4.6]{WDB} translates a
+trigger into a positive formula on the current signs. It does not
+reset a predicate before computing a consequence. The definition
+in~\eqref{V} does reset it. In particular, a local copy rule
+propagating falsity backward along known edges does not start on
+an unmarked cycle. Adding the first-order completion is not the
+same as the update of Definition~6.5.
+
+In the five-author JELIA paper,
+Vlaeminck et al.\ \cite[author manuscript p.~10, Definition~6]{JELIA} rename
+defined symbols and use an inner fixed-point computation, with
+rules copying information out alongside an approximation of the
+completion. This already isolates the internal
+computation. It is not a flat theory on the original signs.
+The four-author JAIR paper of the same title
+\cite[\S5.2]{JAIR} discusses both completion
+and a certainly-true/possibly-true encoding whose approximating
+definition need not be monotone. Neither transformation entails
+\eqref{target}. Here a fixed-seed test rules out \emph{all}
+same-signature finite theories, not merely these particular
+translations. The orbit argument further rules out monadic work
+space for~\eqref{V} even though its recursion is unary.
+
+There is also a different reading of finite fixed-point normal forms.
+On finite structures the Immerman normal form, in its simultaneous
+version \cite[Theorems~5.15--5.16]{Grad}, allows one to evaluate
+LFP-definable output relations by first-order updates positive
+in new iteration symbols. With a separate immutable input,
+one can evaluate such outputs in parallel and copy them out.
+This is a known route for nested least and greatest fixed-point
+queries, not a new normal form. It permits testing the absence
+of a fact in the frozen input. It does not give a least model on
+the original signs or require positivity in the initial data.
+Theorem~\ref{tower} does not settle whether, on finite structures,
+each mixed system admits a projected representation monotone
+in all signs if the hidden arity may depend without restriction
+on the system.
+
+Arity separations for fixed-point logics are classical; in particular
+Grohe \cite{Grohe} proves stronger signature uniformity in the
+setting of logical arity hierarchies. We do not claim a new such
+hierarchy for ordinary LFP. Our resource counts only hidden symbols:
+$P$ and $E$ of arities $k$ and $2k$ are legal visible heads.
+A bound on all intensional arities cannot simply be assumed here.
+The preload and preservation of the visible signs force the
+remaining writable part to have small support. The coloring argument
+then proves the needed indistinguishability directly, without
+assuming an arity bound on the visible syntax.
+
+\section{Verification}
+
+\texttt{Key.lean} uses Lean 4.36.0 with \texttt{Std} alone.
+Quantifiers and structure comparisons range over $0,\ldots,n$.
+
+\paragraph{From updates to an unchanged seed.}
+The two components of \texttt{Signs} record positive and negative
+evidence. Negation swaps them. Disjunction takes the disjunction
+of the positive components and the conjunction of the negative
+ones. The universal quantifier takes a bounded universal and a
+bounded existential, respectively. Thus \texttt{bodySigns} computes
+both tests for~\eqref{V}, and \texttt{seedTrue} specializes the
+positive test to the empty negative edge relation.
+
+The inductive relation \texttt{History} starts from the reset.
+It checks the positive sign in the old state and the negative
+sign in the proposed new state. The theorem \texttt{invariant}
+preserves absence of truth and postfixedness of the false set.
+Theorems \texttt{greatestTrial}, \texttt{terminal} and
+\texttt{end\_iff} identify the largest postfixed set and rule out
+a terminal proper subset. Then \texttt{stopped\_iff} proves
+reachability and uniqueness of the terminal pair
+$(\varnothing,L_A)$. Here terminal means no nonempty legal
+batch. Every strict batch consumes at least one of the $n+1$
+atoms, so allowing stuttering and unions at transfinite limits
+introduces no further endpoints. The latter observation is on
+paper. The theorem \texttt{finish\_eq} verifies the signed join
+and negated INF trigger on such an endpoint; \texttt{closure}
+gives least common closure on the two changing signs.
+
+\paragraph{Finite nonrepresentation.}
+Theorems \texttt{evenLive} and \texttt{oddDead} use the cycle and a
+strictly decreasing rank, respectively. For odd $n$ the rank at
+$i$ is $n-i$ plus $n+1$ if $i$ is odd. The syntax \texttt{Form}
+has equality, all six signs, negation, conjunction and existential
+binding (index zero innermost). The initial valuation is zero,
+so the test includes all sentences. Theorems \texttt{extend},
+\texttt{transfer} and \texttt{agree} verify the distance argument.
+The theorem \texttt{noUnchangedTest} rules out a single formula
+recognizing unchanged seeds. Theorem \texttt{noFiniteTheory}
+rules out lists of formulas with the prescribed least model.
+Finally \texttt{noHistoryRepresentation} rules out even choosing
+a stopped history separately on each input and using its
+joined output as the least model.
+
+\paragraph{From rules to sentences.}
+A \texttt{Rule} has a binder count, a guard and a conclusion.
+\texttt{instances} tests every bounded assignment of the binders.
+Theorems \texttt{universally\_sat}, \texttt{rule\_sat} and
+\texttt{rules\_sat} check universal closure and material implication.
+Allowing arbitrary conclusions includes atomic heads.
+\texttt{Represents} requires seed inclusion, satisfaction and
+inclusion in every model above the seed.
+\texttt{noRuleRepresentation} excludes one rule list working for
+a stopped history on each seed. This suffices to refute the
+universal specification. More locally, \texttt{stoppedResult} identifies
+the joined output, \texttt{fixedSeedTest} proves the model criterion
+assuming correctness at just one endpoint, and \texttt{witnessPair}
+excludes correctness at both $2w$ and $2w+1$ for each rule list.
+Here \texttt{width} starts at three, takes maxima at conjunction,
+is invariant under negation and doubles at each existential binder.
+Theorem \texttt{rankWidth} identifies it with $3\cdot 2^{\operatorname{qr}}$.
+Theorems \texttt{oddCriterion} and \texttt{failureTail} verify the
+odd-endpoint equivalence and the uniform disjunction in
+Proposition~\ref{tail}.
+
+\paragraph{The fixed-size lower bound.}
+The additional slot in \texttt{pin} stores the target rather than
+making it an input constant. The lemma \texttt{pinStep} swaps this
+slot past a new binder; \texttt{pinTransfer} checks the modified
+atomic test and the induction. The theorem \texttt{formulaSizeBound} uses
+\texttt{LeastAbove} for an arbitrary formula $p$ on all positive
+edge seeds at one size, and proves $n\le 2\,\operatorname{width}(p)$.
+The hypothesis \texttt{coversSize} instead asks for a rule list
+representing a stopped output for each such seed. Applying the
+formula bound to the conjunction of its sentences and using
+\texttt{rankWidth} yields \texttt{rankLower}, the first inequality
+of Proposition~\ref{size} for this list, with $n=N-1$.
+The upper bound, source interpretation, transfinite argument,
+circuit proof, compactness and projected arity results are on paper.
+
+\paragraph{Reproduction.}
+Use a trusted copy of the source tree, a trusted environment and
+preinstalled tools. From the root run \texttt{sh verify.sh}.
+For the tested route, first put Lean 4.36.0 and Python~3 on
+\texttt{PATH} and export a nonempty \texttt{LEAN\_PATH} pointing to
+the compiler's installed library directory containing \texttt{Std}.
+For example, with \texttt{LEAN\_ROOT} set to the installation prefix:
+\begin{verbatim}
+export PATH="$LEAN_ROOT/bin:$PATH"
+export LEAN_PATH="$LEAN_ROOT/lib/lean"
+sh verify.sh
+\end{verbatim}
+The wrapper changes to its own directory. If \texttt{LEAN\_PATH}
+is empty or unset, it invokes \texttt{lake env} and re-enters the
+script only with a nonempty path. That alternative requires a
+configured Lake project. In the portable distribution, \texttt{lakefile.toml}
+declares a Git dependency on
+Mathlib even though this proof imports only \texttt{Std}. Provision
+the toolchain, dependencies and build products beforehand; Lake or
+a toolchain proxy can otherwise attempt resolution or downloads.
+Our source-only test used the nonempty path, not Lake.
+
+With a nonempty path the wrapper prepends the current directory
+to \texttt{LEAN\_PATH} and runs, via \texttt{PATH},
+\begin{verbatim}
+lean --version
+lean -j1 Key.lean
+python3 -B check.py
+\end{verbatim}
+The version guard is in the Lean source. The wrapper does not clear
+the environment, authenticate binaries, isolate Python or enforce
+offline operation. The Python flag suppresses bytecode writes.
+The 40 axiom reports use at most \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\clearpage
+\paragraph{Finite regression and typesetting.}
+The regression explores every nonempty legal batch on small
+inputs and checks the unique endpoint against both path doubling
+and synchronous positive rules. It covers $19\,767$ edge inputs
+of sizes one to three and $6\,588$ full inputs of sizes one and
+two, with overlap. For each of 27 singleton seeds it checks
+leastness against all 256 expanded interpretations, including
+conflicting signs. It also compares successor iteration and
+dead-end removal with the predicted live sets for all 1326
+pairs $0\le c\le n\le50$ and 510 two-track strings of lengths
+one to eight. These tests are not proofs. Build the PDF separately:
+\begin{verbatim}
+tectonic --only-cached --untrusted paper/main.tex
+\end{verbatim}
+No priority or publication claim is made.
+
+\begin{thebibliography}{99}\small\raggedright\setlength{\itemsep}{2pt}
+\bibitem{WDB}
+J. Wittocx, M. Denecker and M. Bruynooghe.
+\href{https://doi.org/10.1145/2499937.2499938}{Constraint propagation
+for first-order logic and inductive definitions}.
+ACM Transactions on Computational Logic 14(3), 17:1--17:45, 2013.
+\href{https://www.cs.utexas.edu/~tocl/a/466.pdf\#page=32}{Public journal
+manuscript, \S6.2.2, A:32}.
+
+\bibitem{pre}
+J. Wittocx, M. Denecker and M. Bruynooghe.
+\href{https://arxiv.org/pdf/1008.2121\#page=28}{Constraint propagation
+for first-order logic and inductive definitions}.
+arXiv:1008.2121v2, 2011.
+
+\bibitem{KR}
+J. Wittocx, M. Mari\"en and M. Denecker.
+\href{https://cdn.aaai.org/KR/2008/KR08-011.pdf}{Approximate reasoning
+in first-order logic theories}. KR 2008.
+
+\bibitem{JELIA}
+H. Vlaeminck, J. Wittocx, J. Vennekens, M. Denecker and M. Bruynooghe.
+\href{https://doi.org/10.1007/978-3-642-15675-5_28}{An Approximative
+Inference Method for Solving $\exists\forall$SO Satisfiability Problems}.
+JELIA 2010, LNCS 6341, 326--338.
+\href{https://lirias.kuleuven.be/retrieve/edeb04d3-f7d9-4ca4-a2f1-2b4c96326d93\#page=10}{Author manuscript, Definition~6}.
+
+\bibitem{JAIR}
+H. Vlaeminck, J. Vennekens, M. Denecker and M. Bruynooghe.
+\href{https://doi.org/10.1613/jair.3658}{An Approximative
+Inference Method for Solving $\exists\forall$SO Satisfiability Problems}.
+Journal of Artificial Intelligence Research 45, 79--124, 2012.
+\href{https://lirias.kuleuven.be/retrieve/0130f363-b65e-4e5b-bdbc-87e4a7fbac1a\#page=22}{Author manuscript, \S5.2}.
+
+\bibitem{Grad}
+E. Gr\"adel.
+\href{https://logic.rwth-aachen.de/files/AMT-WS13/script.pdf\#page=84}{Algorithmic
+Model Theory}. RWTH Aachen, lecture notes, Theorems 5.15--5.16.
+
+\bibitem{FSS}
+M. Furst, J. B. Saxe and M. Sipser.
+\href{https://wiki.epfl.ch/edicpublic/documents/Candidacy\%20exam/Furst\%20Saxe\%20Sipser\%20-\%201984\%20-\%20Parity\%20circuits\%20and\%20the\%20polynomial-time\%20hierarchy.pdf}{Parity, circuits, and the polynomial-time hierarchy}.
+Mathematical Systems Theory 17, 13--27, 1984, Theorem~3.3.
+
+\bibitem{Grohe}
+M. Grohe. \href{https://doi.org/10.1016/0168-0072(95)00072-0}{Arity
+hierarchies}. Annals of Pure and Applied Logic 82(2), 103--163, 1996.
+\bibitem{FLVW}
+R. Fagin, J. Lenchner, N. Vyas and R. Williams.
+\href{https://doi.org/10.4230/LIPIcs.MFCS.2022.48}{On the Number of
+Quantifiers as a Complexity Measure}. MFCS 2022, LIPIcs 241, Art.~48.
+\bibitem{CS}
+CslibFrontier. \href{https://www.cslib.io/cslib-frontier/CslibFrontier/Logics/FirstOrder/Locality/GraphProperties.html}{Connectivity, acyclicity and trees are not first-order:
+proofs by Hanf locality}. Lean module documentation,
+\texttt{FirstOrder.Locality.GraphProperties}.
+\bibitem{EF}
+CslibFrontier. \href{https://www.cslib.io/cslib-frontier/CslibFrontier/Logics/FirstOrder/EhrenfeuchtFraisse/GraphProperties.html}{Bipartiteness and acyclicity are not first-order definable}.
+Lean module documentation, \texttt{FirstOrder.EhrenfeuchtFraisse.GraphProperties},
+construction \texttt{stepTwoTopBotArcFormula}.
+\end{thebibliography}
+\end{document}

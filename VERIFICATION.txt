@@ -1,0 +1,83 @@
+$ sh verify.sh
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+def Propagation.Stopped : Nat → Rel → Pred → Pred → Prop :=
+fun n E T F =>
+  History n E T F ∧
+    ∀ (U : Pred),
+      available n T F U →
+        ((∀ (x : Nat), U x → (onSeed n E T F x).yes) ∨ ∀ (x : Nat), U x → (onSeed n E T (fun y => F y ∨ U y) x).no) →
+          ∀ (x : Nat), ¬U x
+def Propagation.Represents : List Rule → Nat → Data → Data → Prop :=
+fun rs n input final =>
+  below n input final ∧
+    (∀ (r : Rule), r ∈ rs → respects n final r) ∧
+      ∀ (t : Data), below n input t → (∀ (r : Rule), r ∈ rs → respects n t r) → below n final t
+def Propagation.coversSize : List Rule → Nat → Prop :=
+fun rs n => ∀ (E : Rel), ∃ T F, Stopped n E T F ∧ Represents rs n (seed E) (finish E T F)
+def Propagation.LeastAbove : Form → Nat → Data → Data → Prop :=
+fun p n s r => below n s r ∧ models n r p ∧ ∀ (t : Data), below n s t → models n t p → below n r t
+Propagation.formulaSizeBound (p : Form) (n : Nat) (ok : ∀ (E : Rel), LeastAbove p n (seed E) (result n E)) :
+  n ≤ 2 * width p
+'Propagation.formulaSizeBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Propagation.rankLower (rs : List Rule) (n : Nat) (ok : coversSize rs n) : n ≤ 6 * 2 ^ qr (pack (List.map sentence rs))
+'Propagation.cycleAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Propagation.escapeAt' depends on axioms: [propext, Quot.sound]
+'Propagation.pinStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Propagation.pinTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Propagation.pinAgree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Propagation.sizeBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Propagation.rankLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Propagation.failureTail (rs : List Rule) :
+  have w := width (pack (List.map sentence rs));
+  (∀ (m : Nat), w ≤ 2 * m → ¬worksAt rs (2 * m)) ∨ ∀ (m : Nat), w ≤ 2 * m + 1 → ¬worksAt rs (2 * m + 1)
+'Propagation.rankWidth' depends on axioms: [propext]
+'Propagation.oddCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Propagation.failureTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Propagation.witnessPair (rs : List Rule) :
+  have w := width (pack (List.map sentence rs));
+  ¬worksAt rs (2 * w) ∨ ¬worksAt rs (2 * w + 1)
+'Propagation.stoppedResult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Propagation.fixedSeedTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Propagation.witnessPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Propagation.Represents (rs : List Rule) (n : Nat) (input final : Data) : Prop
+Propagation.noRuleRepresentation :
+  ¬∃ rs, ∀ (n : Nat) (E : Rel), ∃ T F, Stopped n E T F ∧ Represents rs n (seed E) (finish E T F)
+'Propagation.universally_sat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Propagation.rule_sat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Propagation.rules_sat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Propagation.noRuleRepresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Propagation.noUnchangedTest : ¬∃ p, ∀ (n : Nat) (E : Rel), models n (seed E) p ↔ below n (result n E) (seed E)
+Propagation.stopped_iff (n : Nat) (E : Rel) (T F : Pred) : Stopped n E T F ↔ (T = fun x => False) ∧ F = live n E
+Propagation.noHistoryRepresentation :
+  ¬∃ ps,
+      ∀ (n : Nat) (E : Rel),
+        ∃ T F,
+          Stopped n E T F ∧
+            (∀ (p : Form), p ∈ ps → models n (finish E T F) p) ∧
+              ∀ (t : Data), below n (seed E) t → (∀ (p : Form), p ∈ ps → models n t p) → below n (finish E T F) t
+'Propagation.bodySigns' does not depend on any axioms
+'Propagation.seedTrue' depends on axioms: [propext, Quot.sound]
+'Propagation.finish_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Propagation.noUnchangedTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Propagation.greatestTrial' does not depend on any axioms
+'Propagation.noTrue' does not depend on any axioms
+'Propagation.terminal' does not depend on any axioms
+'Propagation.closure' depends on axioms: [propext, Quot.sound]
+'Propagation.evenLive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Propagation.oddDead' depends on axioms: [propext, Quot.sound]
+'Propagation.evenChanges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Propagation.oddFixed' depends on axioms: [propext, Quot.sound]
+'Propagation.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Propagation.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Propagation.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Propagation.noFlatFO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Propagation.noFiniteTheory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Propagation.end_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Propagation.noTerminalRepresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Propagation.invariant' depends on axioms: [propext, Quot.sound]
+'Propagation.stopped_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Propagation.noHistoryRepresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Batches, doubling, binary rules: 19767 edge inputs; 6588 full inputs
+Singleton least models: 27 seeds x 256 expansions
+Exact live sets: 1326 reset targets; 510 bit strings
+exit=0

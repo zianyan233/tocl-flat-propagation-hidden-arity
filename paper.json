@@ -1,0 +1,80 @@
+{
+  "title": "When propagation cannot be represented by flat rules",
+  "status": "preprint",
+  "date": "2026-12-30",
+  "version": "1.0.0",
+  "authors": [
+    "Yuanhongde Wang"
+  ],
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "license": "LicenseRef-AllRightsReserved-NoClaude",
+  "verification": "From a trusted source tree and environment run sh verify.sh. Preinstall Lean 4.36.0 and Python 3 on PATH. Tested with nonempty LEAN_PATH set to the installed Lean library directory containing Std. The wrapper prepends the project directory to LEAN_PATH, runs lean --version, lean -j1 Key.lean and python3 -B check.py via PATH. The Lean source checks the version. If LEAN_PATH is unset or empty, the wrapper invokes lake env and requires a nonempty path before re-entry. This untested branch requires a configured Lake project; the portable lakefile.toml declares a Mathlib Git dependency despite the Std-only import. Pre-provision the toolchain, dependencies and build products; resolution or downloads may otherwise occur. No environment clearing, Python isolation or offline guarantee. 40 axiom reports, standard axioms only. Lean covers positive-edge seeds, batch semantics, closure, finite FO and rule-list nonrepresentation, failureTail, formulaSizeBound and rankLower. Paper only: source interpretation, transfinite extension, general three-valued upper bounds, circuit proof, compactness and projected arity results. Regression: 19,767 edge seeds, 6,588 full inputs, 27 singleton least-model checks, 1,326 reset targets and 510 bit strings, with overlap. Separate PDF build: tectonic --only-cached --untrusted paper/main.tex.",
+  "problemSources": [
+    {
+      "label": "J. Wittocx, M. Denecker and M. Bruynooghe · TOCL 14(3), 17:1–17:45 (2013)",
+      "url": "https://doi.org/10.1145/2499937.2499938"
+    },
+    {
+      "label": "Public journal manuscript · §6.2.2, A:32, unnumbered question",
+      "url": "https://www.cs.utexas.edu/~tocl/a/466.pdf#page=32"
+    },
+    {
+      "label": "Representation convention · §4.2, Proposition 4.7",
+      "url": "https://www.cs.utexas.edu/~tocl/a/466.pdf#page=17"
+    },
+    {
+      "label": "Extended preprint · p. 28",
+      "url": "https://arxiv.org/pdf/1008.2121#page=28"
+    },
+    {
+      "label": "Wittocx, Mariën and Denecker · KR 2008",
+      "url": "https://cdn.aaai.org/KR/2008/KR08-011.pdf"
+    },
+    {
+      "label": "H. Vlaeminck, J. Wittocx, J. Vennekens, M. Denecker and M. Bruynooghe · An Approximative Inference Method for Solving ∃∀SO Satisfiability Problems · JELIA 2010, LNCS 6341, 326–338",
+      "url": "https://doi.org/10.1007/978-3-642-15675-5_28"
+    },
+    {
+      "label": "JELIA author manuscript · Definition 6, p. 10",
+      "url": "https://lirias.kuleuven.be/retrieve/edeb04d3-f7d9-4ca4-a2f1-2b4c96326d93#page=10"
+    },
+    {
+      "label": "H. Vlaeminck, J. Vennekens, M. Denecker and M. Bruynooghe · An Approximative Inference Method for Solving ∃∀SO Satisfiability Problems · JAIR 45 (2012), 79–124",
+      "url": "https://doi.org/10.1613/jair.3658"
+    },
+    {
+      "label": "JAIR author manuscript · §5.2",
+      "url": "https://lirias.kuleuven.be/retrieve/0130f363-b65e-4e5b-bdbc-87e4a7fbac1a#page=22"
+    },
+    {
+      "label": "Grädel · Algorithmic Model Theory, Theorems 5.15–5.16",
+      "url": "https://logic.rwth-aachen.de/files/AMT-WS13/script.pdf#page=84"
+    },
+    {
+      "label": "Grohe · Arity hierarchies, Ann. Pure Appl. Logic 82 (1996)",
+      "url": "https://doi.org/10.1016/0168-0072(95)00072-0"
+    },
+    {
+      "label": "Furst, Saxe and Sipser · Parity, circuits, and the polynomial-time hierarchy · Mathematical Systems Theory 17 (1984), 13–27, Theorem 3.3",
+      "url": "https://wiki.epfl.ch/edicpublic/documents/Candidacy%20exam/Furst%20Saxe%20Sipser%20-%201984%20-%20Parity%20circuits%20and%20the%20polynomial-time%20hierarchy.pdf"
+    },
+    {
+      "label": "Extended preprint · finite rule-set syntax, §4.2, p. 14",
+      "url": "https://arxiv.org/pdf/1008.2121#page=14"
+    },
+    {
+      "label": "Fagin, Lenchner, Vyas and Williams · MFCS 2022, Art. 48",
+      "url": "https://doi.org/10.4230/LIPIcs.MFCS.2022.48"
+    },
+    {
+      "label": "CslibFrontier · Hanf locality and acyclicity",
+      "url": "https://www.cslib.io/cslib-frontier/CslibFrontier/Logics/FirstOrder/Locality/GraphProperties.html"
+    },
+    {
+      "label": "CslibFrontier · Ehrenfeucht–Fraïssé, stepTwoTopBotArcFormula",
+      "url": "https://www.cslib.io/cslib-frontier/CslibFrontier/Logics/FirstOrder/EhrenfeuchtFraisse/GraphProperties.html"
+    }
+  ],
+  "scope": "[Wittocx, Denecker and Bruynooghe, TOCL 14(3), §6.2.2, A:32](https://www.cs.utexas.edu/~tocl/a/466.pdf#page=32). Negative for uniform finite rule sets under the same-signature least-model equality of §4.2, Proposition 4.7. One positive recursion and one INF sentence defeat every finite first-order theory on the original signs, even on finite three-valued seeds. For each rule list without built-ins, all endpoints of at least one parity beyond an explicit threshold fail. At fixed size N, allowing size-specific rules, the optimal quantifier rank for this example is log₂ N + O(1) without built-ins. A separate circuit proof rules out uniform finite theories even with input-independent numerical relations. On arbitrary unordered domains, even projection fails under the transfinite extension. On finite unordered three-valued inputs, with updates monotone in all signs, binary hidden relations are necessary and sufficient for this example. Other systems require exactly arity k for each k ≥ 2, varying the visible signature. No exclusion of unrestricted system-dependent hidden arity on finite domains, infinite schemes on finite inputs or nested fixed points. The underlying step-two parity graph is known (CslibFrontier); the argument tests the seed via least-model equality. No priority claim."
+}
