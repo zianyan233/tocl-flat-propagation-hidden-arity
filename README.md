@@ -1,5 +1,7 @@
 # When propagation cannot be represented by flat rules
 
+[Zenodo archive](https://doi.org/10.5281/zenodo.25835032)
+
 **Independent preprint · 2026-12-30** · [Yuanhongde Wang](https://orcid.org/0009-0002-0915-1481) · [Paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex)
 
 [Wittocx, Denecker and Bruynooghe, TOCL 14(3), §6.2.2, A:32](https://www.cs.utexas.edu/~tocl/a/466.pdf#page=32). Negative for uniform finite rule sets under the same-signature least-model equality of §4.2, Proposition 4.7. One positive recursion and one INF sentence defeat every finite first-order theory on the original signs, even on finite three-valued seeds. For each rule list without built-ins, all endpoints of at least one parity beyond an explicit threshold fail. At fixed size N, allowing size-specific rules, the optimal quantifier rank for this example is log₂ N + O(1) without built-ins. A separate circuit proof rules out uniform finite theories even with input-independent numerical relations. On arbitrary unordered domains, even projection fails under the transfinite extension. On finite unordered three-valued inputs, with updates monotone in all signs, binary hidden relations are necessary and sufficient for this example. Other systems require exactly arity k for each k ≥ 2, varying the visible signature. No exclusion of unrestricted system-dependent hidden arity on finite domains, infinite schemes on finite inputs or nested fixed points. The underlying step-two parity graph is known (CslibFrontier); the argument tests the seed via least-model equality. No priority claim.
